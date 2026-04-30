@@ -70,11 +70,17 @@ class MainFrame(ctk.CTkFrame):
         #Aqui se haran algunas comprobaciones para veriifciar si se podra graficar o no
         m = self.pend_entry.get()
         b = self.int_entry.get()
+        if (m == '' or b == ''):
+            CTkMessagebox(title="Error", message="Por favor ingrese valores para m y b.", icon="cancel")
+            return
 
         if not comp.es_numero([m, b]):
             CTkMessagebox(title="Error", message="Por favor ingrese valores numéricos para m y b.", icon="cancel")
             return
 
+        if (m == '0' and b == '0'):
+            CTkMessagebox(title="Error", message="Por favor ingrese por favor valores validos", icon="cancel")
+            return
         #y una vez verificado se muestra la grafica en UNA VENTANA NUEVA
         self.master.show_frame(ConsultFrame, cons.do_graphic(float(m),float(b)))
 
